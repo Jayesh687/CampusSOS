@@ -211,7 +211,7 @@ function Sidebar() {
       </aside>
 
       {/* ================= CONFIRM MODAL ================= */}
-      {/* <ConfirmModal
+      <ConfirmModal
         isOpen={showLogoutModal}
         title="Logout"
         message="Are you sure you want to logout from CampusSOS?"
@@ -223,7 +223,7 @@ function Sidebar() {
           setShowLogoutModal(false);
           logout();
         }}
-      /> */}
+      />
       
     </>
     

@@ -1,5 +1,3 @@
-import CountUp from "react-countup";
-
 function StatCard({
   title,
   value,
@@ -19,7 +17,7 @@ function StatCard({
           </h3>
 
           <h1 className="text-6xl font-bold mt-3">
-            <CountUp end={value} duration={1.5} />
+            {value}
           </h1>
 
           <p className="mt-3 text-sm opacity-80">
