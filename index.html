@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>CampusSOS</title>
+
+  <!-- Google Font -->
+
+  <link rel="preconnect"
+    href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- AUTH SECTION -->
+  <section id="authSection">
+    <div class="auth-box">
+      <h1>CampusSOS</h1>
+      <p>Emergency Help In One Tap</p>
+      <input type="text" id="authName" placeholder="Full Name">
+      <input type="email" id="authEmail" placeholder="Email">
+      <input type="password" id="authPassword" placeholder="Password">
+      <div id="authError" style="color:red;min-height:20px;"></div>
+      <div class="auth-buttons">
+        <button id="loginBtn">Login</button>
+        <button id="signupBtn">Signup</button>
+      </div>
+    </div>
+  </section>
+
+
+ <!-- WEBSITE OVERVIEW SECTION -->
+
+<section id="websiteSection">
+
+  <!-- Navbar -->
+
+  <nav>
+
+    <h2>CampusSOS</h2>
+
+    <ul>
+
+      <li>Home</li>
+
+      <li>Features</li>
+
+      <li>Safety</li>
+
+      <li>Contact</li>
+
+    </ul>
+
+  </nav>
+
+  <!-- Hero -->
+
+  <div class="hero">
+
+    <h1>
+      Emergency Help <br>
+      In One Tap
+    </h1>
+
+    <p>
+      CampusSOS works even without internet
+      using SIM signal and GPS technology.
+    </p>
+
+    <!-- Overview Cards -->
+
+    <div class="overview-grid">
+
+      <div class="overview-card">
+
+        <h2>📡 Offline SOS</h2>
+
+        <p>
+          Works even without internet
+          using mobile SIM signal.
+        </p>
+
+      </div>
+
+      <div class="overview-card">
+
+        <h2>📍 Live GPS</h2>
+
+        <p>
+          Sends exact emergency
+          location instantly.
+        </p>
+
+      </div>
+
+      <div class="overview-card">
+
+        <h2>🚨 One Tap Alert</h2>
+
+        <p>
+          Emergency alerts sent
+          immediately to contacts.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Continue Button -->
+<button id="setupBtn">
+
+  Setup SOS
+
+</button>
+
+  </div>
+
+</section>
+
+<!-- SETUP SECTION -->
+
+<section id="setupSection">
+
+  <div class="setup-box">
+    <h1>Emergency Setup</h1>
+    <input type="text" id="contact1" placeholder="Parent Contact">
+    <input type="text" id="contact2" placeholder="Warden Contact">
+    <input type="text" id="contact3" placeholder="Security Contact">
+    <div id="setupError" style="color:red;min-height:20px;"></div>
+    <button id="saveSetup">Save & Continue</button>
+  </div>
+
+</section>
+
+<!-- SOS SECTION -->
+
+<section id="sosSection">
+
+  <div class="sos-dashboard">
+
+    <button id="dashboardSOS">
+
+      🚨 SOS
+
+    </button>
+
+    <p id="message">
+
+      Press only during emergency
+
+    </p>
+
+    <div id="locationBox"></div>
+
+    <button id="logoutBtn">
+
+      Logout
+
+    </button>
+
+  </div>
+
+</section>
+<script src="app.js"></script>
+
+</body>
+
+</html>

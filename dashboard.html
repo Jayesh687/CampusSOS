@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>CampusSOS Dashboard</title>
+
+  <link rel="stylesheet"
+    href="dashboard.css">
+
+</head>
+
+<body>
+
+ <div class="dashboard">
+
+  <p class="top-status">
+    Emergency system ready
+  </p>
+
+  <!-- Status -->
+
+  <div class="status-box">
+
+    <span>📡 SIM Signal Active</span>
+
+    <span>📍 GPS Ready</span>
+
+    <span>🔋 Battery Protected</span>
+
+  </div>
+
+  <!-- Contacts -->
+
+  <div class="contacts-box">
+
+    <h2>Emergency Contacts</h2>
+
+    <div class="contact-inputs">
+
+      <input
+        type="text"
+        id="contact1"
+        placeholder="Parent Contact Number"
+      >
+
+      <input
+        type="text"
+        id="contact2"
+        placeholder="Warden Contact Number"
+      >
+
+      <input
+        type="text"
+        id="contact3"
+        placeholder="Security Contact Number"
+      >
+
+      <button id="saveContacts">
+        Save Contacts
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Main Layout -->
+
+  <div class="main-grid">
+
+    <!-- Left -->
+
+    <div class="left-side">
+
+      <!-- SOS -->
+
+      <button id="dashboardSOS">
+
+        🚨 ALERT
+        <br>
+        SENT
+
+      </button>
+
+      <p id="message">
+
+        🚨 Emergency Alert Sent Successfully
+
+      </p>
+
+      <!-- Location -->
+
+      <div id="locationBox">
+
+      </div>
+
+    </div>
+
+    <!-- Right -->
+
+    <div class="history-box">
+
+      <h2>Emergency History</h2>
+
+      <div id="historyList">
+
+        <p>No emergency alerts yet.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+
+</html>

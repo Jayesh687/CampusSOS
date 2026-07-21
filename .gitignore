@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Backend
+backend/node_modules/
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# CampusSOSApp (Expo)
+CampusSOSApp/node_modules/
+CampusSOSApp/.expo/
+CampusSOSApp/dist/
+CampusSOSApp/web-build/
+CampusSOSApp/ios/
+CampusSOSApp/android/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Native
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
