@@ -215,7 +215,7 @@ sessionStorage.removeItem("user");
       </aside>
 
       {/* ================= CONFIRM MODAL ================= */}
-      {/* <ConfirmModal
+      <ConfirmModal
         isOpen={showLogoutModal}
         title="Logout"
         message="Are you sure you want to logout from CampusSOS?"
@@ -227,7 +227,7 @@ sessionStorage.removeItem("user");
           setShowLogoutModal(false);
           logout();
         }}
-      /> */}
+      />
       
     </>
     

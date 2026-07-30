@@ -17,7 +17,6 @@ import MainLayout from "../layouts/MainLayout";
 import API from "../services/api";
 import SOSChart from "../components/SOSChart";
 import Loader from "../components/Loader";
-import CountUp from "react-countup";
 import StatCard from "../components/StatCard";
 import { createSOS } from "../services/sosService";
 
@@ -47,6 +46,9 @@ function Dashboard() {
 
   const [loading, setLoading] = useState(false);
 
+  // Page loading state
+  const [pageLoading, setPageLoading] = useState(true);
+
   // ================= USE EFFECT =================
 
   useEffect(() => {
@@ -69,26 +71,24 @@ function Dashboard() {
     try {
       // Fetch Dashboard Statistics
       const statsRes = await API.get("/sos/dashboard");
-
       setStats(statsRes.data);
 
       // Fetch Total Contacts
       try {
         const contactRes = await API.get("/contacts/count");
-
         setContactCount(contactRes.data.totalContacts);
       } catch (error) {
-        console.log(error);
+        console.error("Contacts count fetch failed:", error);
       }
 
       // Fetch Recent SOS History
       const historyRes = await API.get("/sos");
-
       setRecentSOS(historyRes.data.slice(0, 5));
     } catch (error) {
-      console.log(error);
-
-      toast.error("Failed to load dashboard.");
+      console.error("Dashboard fetch failed:", error);
+      toast.error("Failed to load dashboard. Check if backend is running.");
+    } finally {
+      setPageLoading(false);
     }
   };
     // ================= SEND SOS =================
@@ -150,7 +150,13 @@ if (!navigator.geolocation) {
 
   return (
     <MainLayout>
-            {/* ================= HERO BANNER ================= */}
+      {pageLoading ? (
+        <div className="flex justify-center items-center min-h-[60vh]">
+          <Loader />
+        </div>
+      ) : (
+        <>
+      {/* ================= HERO BANNER ================= */}
 
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-500 p-8 text-white shadow-2xl mb-10">
 
@@ -215,10 +221,9 @@ if (!navigator.geolocation) {
                 <p className="text-sm text-blue-200">
                   Emergency Contacts
                 </p>
-
- <h2 className="text-3xl font-bold">
-  {contactCount}
-</h2>
+                <h2 className="text-3xl font-bold">
+                  {contactCount}
+                </h2>
               </div>
 
               <div className="bg-white/20 rounded-full p-5">
@@ -249,9 +254,9 @@ if (!navigator.geolocation) {
               <h3 className="text-blue-100 text-lg font-semibold">
                 Total SOS
               </h3>
-<h1 className="text-6xl font-bold mt-3">
-  {stats.totalSOS}
-</h1>
+              <h1 className="text-6xl font-bold mt-3">
+                {stats.totalSOS}
+              </h1>
             </div>
 
             <div className="bg-white/20 p-5 rounded-full">
@@ -275,10 +280,9 @@ if (!navigator.geolocation) {
               <h3 className="text-red-100 text-lg font-semibold">
                 Active SOS
               </h3>
-
-             <h1 className="text-6xl font-bold mt-3">
-  {stats.activeSOS}
-</h1>
+              <h1 className="text-6xl font-bold mt-3">
+                {stats.activeSOS}
+              </h1>
 
             </div>
 
@@ -303,9 +307,9 @@ if (!navigator.geolocation) {
               <h3 className="text-green-100 text-lg font-semibold">
                 Resolved SOS
               </h3>
-<h1 className="text-6xl font-bold mt-3">
-  {stats.resolvedSOS}
-</h1>
+              <h1 className="text-6xl font-bold mt-3">
+                {stats.resolvedSOS}
+              </h1>
 
             </div>
 
@@ -330,10 +334,9 @@ if (!navigator.geolocation) {
               <h3 className="text-purple-100 text-lg font-semibold">
                 Emergency Contacts
               </h3>
-
-            <h2 className="text-3xl font-bold">
-  {contactCount}
-</h2>
+              <h1 className="text-6xl font-bold mt-3">
+                {contactCount}
+              </h1>
             </div>
 
             <div className="bg-white/20 p-5 rounded-full">
@@ -1059,7 +1062,8 @@ if (!navigator.geolocation) {
         </div>
 
       </footer>
-
+        </>
+      )}
     </MainLayout>
   );
 }

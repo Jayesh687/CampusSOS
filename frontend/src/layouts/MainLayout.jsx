@@ -4,12 +4,12 @@ import Navbar from "../components/Navbar";
 function MainLayout({ children }) {
   return (
     <div className="flex">
-{/* 
-      <Sidebar /> */}
+
+      <Sidebar />
 
       <div className="flex-1 bg-slate-100 min-h-screen">
 
-        {/* <Navbar /> */}
+        <Navbar />
 
         <div className="p-8">
           {children}
