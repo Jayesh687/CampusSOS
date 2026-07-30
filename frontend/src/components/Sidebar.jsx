@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   FaHome,
@@ -10,16 +10,18 @@ import {
 } from "react-icons/fa";
 
 import ConfirmModal from "./ConfirmModal";
+import { AuthContext } from "../context/AuthContext";
 
 function Sidebar() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { setUser } = useContext(AuthContext);
 
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   /* ================= USER ================= */
 
-  const user = JSON.parse(localStorage.getItem("user")) || {};
+  const user = JSON.parse(sessionStorage.getItem("user"))|| {};
 
   const initials = user?.name
     ? user.name
@@ -58,11 +60,13 @@ function Sidebar() {
   /* ================= LOGOUT ================= */
 
   const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+  sessionStorage.removeItem("token");
+sessionStorage.removeItem("user");
 
-    navigate("/");
-  };
+  setUser(null);
+
+  navigate("/");
+};
 
   return (
     <>

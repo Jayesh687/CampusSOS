@@ -4,13 +4,14 @@ import { toast } from "react-toastify";
 import {
   FaUser,
   FaEnvelope,
+  FaPhone,
   FaLock,
   FaEye,
   FaEyeSlash,
   FaShieldAlt,
 } from "react-icons/fa";
 
-import API from "../services/api";
+import { registerUser } from "../services/authService";
 import Loader from "../components/Loader";
 
 function Register() {
@@ -24,10 +25,11 @@ function Register() {
   const [showPassword, setShowPassword] = useState(false);
 
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-  });
+  name: "",
+  email: "",
+  phone: "",
+  password: "",
+});
 
   /* ================= HANDLE INPUT ================= */
 
@@ -54,9 +56,9 @@ function Register() {
 
     try {
 
-      const { data } = await API.post("/auth/register", form);
+     const data = await registerUser(form);
 
-      toast.success(data.message);
+toast.success(data.message);
 
       navigate("/");
 
@@ -215,6 +217,29 @@ function Register() {
               </div>
 
             </div>
+            {/* Phone */}
+
+<div>
+  <label className="font-semibold text-gray-700 mb-2 block">
+    Phone Number
+  </label>
+
+  <div className="flex items-center border border-gray-200 rounded-2xl px-4 focus-within:ring-2 focus-within:ring-green-500">
+
+    <FaPhone className="text-gray-400" />
+
+    <input
+      type="tel"
+      name="phone"
+      value={form.phone}
+      onChange={handleChange}
+      placeholder="Enter your phone number"
+      required
+      className="w-full px-4 py-4 outline-none rounded-2xl"
+    />
+
+  </div>
+</div>
 
             {/* Password */}
 

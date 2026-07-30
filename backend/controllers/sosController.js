@@ -20,6 +20,9 @@ const createSOS = async (req, res) => {
       message,
     });
 
+    const io = req.app.get("io");
+io.emit("newSOS");
+
     res.status(201).json({
       message: "SOS sent successfully",
       sos,
@@ -113,9 +116,41 @@ const getDashboardStats = async (req, res) => {
   }
 };
 
+// @desc    Delete SOS
+// @route   DELETE /api/sos/:id
+// @access  Private
+const deleteSOS = async (req, res) => {
+  try {
+    const sos = await SOSHistory.findById(req.params.id);
+
+    if (!sos) {
+      return res.status(404).json({
+        message: "SOS not found",
+      });
+    }
+
+    if (sos.user.toString() !== req.user._id.toString()) {
+      return res.status(401).json({
+        message: "Not authorized",
+      });
+    }
+
+    await sos.deleteOne();
+
+    res.status(200).json({
+      message: "SOS deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   createSOS,
   getSOSHistory,
   updateSOS,
+  deleteSOS,
   getDashboardStats,
 };

@@ -9,7 +9,7 @@ import {
   FaShieldAlt,
 } from "react-icons/fa";
 
-import API from "../services/api";
+import { loginUser } from "../services/authService";
 import { AuthContext } from "../context/AuthContext";
 import Loader from "../components/Loader";
 
@@ -55,16 +55,32 @@ function Login() {
 
     try {
 
-      const { data } = await API.post("/auth/login", form);
+   const data = await loginUser(form);
 
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+console.log("FULL RESPONSE:", data);
 
-      setUser(data.user);
+sessionStorage.setItem("token", data.token);
+sessionStorage.setItem("user", JSON.stringify(data.user));
 
-      toast.success(data.message);
+console.log("After storing token:", sessionStorage.getItem("token"));
+console.log("After storing user:", sessionStorage.getItem("user"));
 
-      navigate("/dashboard");
+console.log("Full Response:", data);
+console.log("Token:", data.token);
+console.log("User:", data.user);
+
+console.log("Stored Token:", sessionStorage.getItem("token"));
+console.log("Stored User:", sessionStorage.getItem("user"));
+
+setUser(data.user);
+
+toast.success(data.message);
+
+if (data.user.role === "admin") {
+  navigate("/dashboard"); // Admin starts on the user dashboard
+} else {
+  navigate("/dashboard");
+}
 
     } catch (err) {
 

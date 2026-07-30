@@ -10,6 +10,11 @@ import History from "./pages/History";
 import Profile from "./pages/profile";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
+import OfflineMap from "./pages/OfflineMap";
+import Layout from "./components/Layout";
+import Admin from "./pages/Admin";
+import AdminRoute from "./components/AdminRoute";
+import UserManagement from "./pages/UserManagement";
 
 function App() {
   return (
@@ -21,41 +26,42 @@ function App() {
 
         <Route path="/register" element={<Register />} />
 
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
+       <Route
+  element={
+    <ProtectedRoute>
+      <Layout />
+    </ProtectedRoute>
+  }
+>
+  <Route path="/dashboard" element={<Dashboard />} />
 
-        <Route
-          path="/contacts"
-          element={
-            <ProtectedRoute>
-              <Contacts />
-            </ProtectedRoute>
-          }
-        />
+  <Route path="/contacts" element={<Contacts />} />
 
-        <Route
-          path="/history"
-          element={
-            <ProtectedRoute>
-              <History />
-            </ProtectedRoute>
-          }
-        />
+  <Route path="/history" element={<History />} />
 
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
+  <Route path="/offline-map" element={<OfflineMap />} />
+
+  <Route path="/profile" element={<Profile />} />
+
+  <Route
+  path="/admin"
+  element={
+    <AdminRoute>
+      <Admin />
+    </AdminRoute>
+  }
+/>
+
+<Route
+  path="/admin/users"
+  element={
+    <AdminRoute>
+      <UserManagement />
+    </AdminRoute>
+  }
+/>
+
+</Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>

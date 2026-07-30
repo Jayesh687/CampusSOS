@@ -19,13 +19,14 @@ import SOSChart from "../components/SOSChart";
 import Loader from "../components/Loader";
 import CountUp from "react-countup";
 import StatCard from "../components/StatCard";
+import { createSOS } from "../services/sosService";
 
 function Dashboard() {
   const navigate = useNavigate();
 
   // ================= USER =================
 
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = JSON.parse(sessionStorage.getItem("user"));
 
   // ================= STATES =================
 
@@ -95,7 +96,13 @@ function Dashboard() {
   const sendSOS = () => {
     if (loading) return;
 
-    if (!navigator.geolocation) {
+const confirmSOS = window.confirm(
+  "⚠️ Are you sure you want to send an emergency SOS alert?\n\nYour current location will be shared with your emergency contacts."
+);
+
+if (!confirmSOS) return;
+
+if (!navigator.geolocation) {
       toast.error("Geolocation is not supported by your browser.");
       return;
     }
@@ -105,12 +112,11 @@ function Dashboard() {
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         try {
-          const response = await API.post("/sos", {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            message: emergencyType,
-          });
-
+          const response = await createSOS({
+  latitude: position.coords.latitude,
+  longitude: position.coords.longitude,
+  message: emergencyType,
+});
           toast.success(response.data.message);
 
           // Refresh Dashboard
@@ -210,11 +216,8 @@ function Dashboard() {
                   Emergency Contacts
                 </p>
 
-                <h2 className="text-3xl font-bold">
-  <CountUp
-    end={contactCount}
-    duration={1.5}
-  />
+ <h2 className="text-3xl font-bold">
+  {contactCount}
 </h2>
               </div>
 
@@ -247,12 +250,8 @@ function Dashboard() {
                 Total SOS
               </h3>
 <h1 className="text-6xl font-bold mt-3">
-  <CountUp
-    end={stats.totalSOS}
-    duration={1.5}
-  />
+  {stats.totalSOS}
 </h1>
-
             </div>
 
             <div className="bg-white/20 p-5 rounded-full">
@@ -277,11 +276,8 @@ function Dashboard() {
                 Active SOS
               </h3>
 
-              <h1 className="text-6xl font-bold mt-3">
-  <CountUp
-    end={stats.activeSOS}
-    duration={1.5}
-  />
+             <h1 className="text-6xl font-bold mt-3">
+  {stats.activeSOS}
 </h1>
 
             </div>
@@ -307,12 +303,8 @@ function Dashboard() {
               <h3 className="text-green-100 text-lg font-semibold">
                 Resolved SOS
               </h3>
-
-             <h1 className="text-6xl font-bold mt-3">
-  <CountUp
-    end={stats.resolvedSOS}
-    duration={1.5}
-  />
+<h1 className="text-6xl font-bold mt-3">
+  {stats.resolvedSOS}
 </h1>
 
             </div>
@@ -339,12 +331,9 @@ function Dashboard() {
                 Emergency Contacts
               </h3>
 
-             <h1 className="text-6xl font-bold mt-3">
-  <CountUp
-    end={contactCount}
-    duration={1.5}
-  />
-</h1>
+            <h2 className="text-3xl font-bold">
+  {contactCount}
+</h2>
             </div>
 
             <div className="bg-white/20 p-5 rounded-full">
@@ -379,7 +368,7 @@ function Dashboard() {
 
         </div>
 
-        <div className="flex justify-center">
+        <div className="w-full h-[350px]">
   <SOSChart
     active={stats.activeSOS}
     resolved={stats.resolvedSOS}
@@ -410,53 +399,60 @@ function Dashboard() {
 
             <div className="mt-8">
 
-              <label className="text-white font-semibold text-lg">
+              <div className="flex flex-col items-center mt-8">
 
-                Emergency Type
+  <button
+    onClick={sendSOS}
+    disabled={loading}
+    className="w-56 h-56 rounded-full bg-white text-red-600 border-8 border-red-200 shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 flex flex-col items-center justify-center disabled:opacity-60"
+  >
+    {loading ? (
+      <>
+        <span className="text-4xl">⏳</span>
+        <span className="text-xl font-bold mt-2">
+          Sending...
+        </span>
+      </>
+    ) : (
+      <>
+        <span className="text-6xl">🚨</span>
 
-              </label>
+        <span className="text-3xl font-bold mt-2">
+          SOS
+        </span>
 
-              <select
-                value={emergencyType}
-                onChange={(e) =>
-                  setEmergencyType(e.target.value)
-                }
-                className="mt-3 w-full rounded-xl bg-white text-gray-800 p-4 text-lg focus:outline-none focus:ring-4 focus:ring-red-300"
-              >
+        <span className="text-sm mt-2">
+          Tap to Send Alert
+        </span>
+      </>
+    )}
+  </button>
 
-                <option>Medical Emergency</option>
-                <option>Fire</option>
-                <option>Security Threat</option>
-                <option>Accident</option>
-                <option>Harassment</option>
-                <option>Natural Disaster</option>
-                <option>Other</option>
+  <div className="w-full mt-10">
 
-              </select>
+    <label className="text-white font-semibold text-lg">
+      Emergency Type
+    </label>
 
-            </div>
+    <select
+      value={emergencyType}
+      onChange={(e) => setEmergencyType(e.target.value)}
+      className="mt-3 w-full rounded-xl bg-white text-gray-800 p-4 text-lg"
+    >
+      <option>Medical Emergency</option>
+      <option>Fire</option>
+      <option>Security Threat</option>
+      <option>Accident</option>
+      <option>Harassment</option>
+      <option>Natural Disaster</option>
+      <option>Other</option>
+    </select>
 
-            <button
-              onClick={sendSOS}
-              disabled={loading}
-              className="mt-8 w-full bg-white text-red-600 hover:scale-105 active:scale-95 transition-all duration-300 py-5 rounded-full text-2xl font-bold shadow-xl flex justify-center items-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed"
-            >
+  </div>
 
-              {loading ? (
-                <>
-                  <span>Loading...</span>
-                  <span>Sending SOS...</span>
-                </>
-              ) : (
-                <>
-                  🚨 SEND EMERGENCY ALERT
-                </>
-              )}
-
-            </button>
-
-          </div>
-
+</div>
+</div>
+</div>
           {/* Right */}
 
           <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
@@ -624,6 +620,32 @@ function Dashboard() {
             </button>
 
           </div>
+          <div className="bg-white rounded-3xl shadow-lg p-8 hover:shadow-2xl transition-all">
+
+  <div className="w-20 h-20 rounded-full bg-yellow-100 flex items-center justify-center mb-6">
+
+    🗺️
+
+  </div>
+
+  <h2 className="text-3xl font-bold">
+    Offline Maps
+  </h2>
+
+  <p className="text-gray-500 mt-4 leading-8">
+
+    Download the campus map for offline navigation during emergencies.
+
+  </p>
+
+  <button
+    onClick={() => navigate("/offline-map")}
+    className="mt-8 text-yellow-600 font-semibold hover:underline"
+  >
+    Open Maps →
+  </button>
+
+</div>
 
         </div>
 

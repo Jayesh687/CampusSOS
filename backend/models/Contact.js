@@ -14,13 +14,13 @@ const contactSchema = new mongoose.Schema(
       trim: true,
     },
 
-    relation: {
+    phone: {
       type: String,
       required: true,
       trim: true,
     },
 
-    phone: {
+    relationship: {
       type: String,
       required: true,
       trim: true,

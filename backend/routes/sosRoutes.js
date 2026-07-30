@@ -5,6 +5,7 @@ const {
   createSOS,
   getSOSHistory,
   updateSOS,
+  deleteSOS,
   getDashboardStats,
 } = require("../controllers/sosController");
 
@@ -19,4 +20,5 @@ router.get("/dashboard", protect, getDashboardStats);
 
 router.put("/:id", protect, updateSOS);
 
+router.delete("/:id", protect, deleteSOS);
 module.exports = router;

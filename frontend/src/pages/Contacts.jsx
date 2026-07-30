@@ -22,10 +22,10 @@ function Contacts() {
   const [search, setSearch] = useState("");
 
   const [form, setForm] = useState({
-    name: "",
-    relation: "",
-    phone: "",
-  });
+  name: "",
+  relationship: "",
+  phone: "",
+});
 
   const [editId, setEditId] = useState(null);
 
@@ -73,10 +73,10 @@ function Contacts() {
     try {
 
       const payload = {
-        name: form.name.trim(),
-        relation: form.relation.trim(),
-        phone: form.phone.trim(),
-      };
+  name: form.name.trim(),
+  relationship: form.relationship.trim(),
+  phone: form.phone.trim(),
+};
 
       if (editId) {
 
@@ -93,10 +93,10 @@ function Contacts() {
       }
 
       setForm({
-        name: "",
-        relation: "",
-        phone: "",
-      });
+  name: "",
+  relationship: "",
+  phone: "",
+});
 
       setEditId(null);
 
@@ -117,11 +117,11 @@ function Contacts() {
 
   const handleEdit = (contact) => {
 
-    setForm({
-      name: contact.name,
-      relation: contact.relation,
-      phone: contact.phone,
-    });
+   setForm({
+  name: contact.name,
+  relationship: contact.relationship,
+  phone: contact.phone,
+});
 
     setEditId(contact._id);
 
@@ -171,7 +171,7 @@ function Contacts() {
 
       contact.name.toLowerCase().includes(keyword) ||
 
-      contact.relation.toLowerCase().includes(keyword) ||
+      contact.relationship.toLowerCase().includes(keyword) ||
 
       contact.phone.includes(search)
 
@@ -343,15 +343,15 @@ function Contacts() {
 
               </label>
 
-              <input
-                type="text"
-                name="relation"
-                placeholder="Brother, Friend, Parent..."
-                value={form.relation}
-                onChange={handleChange}
-                required
-                className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
+             <input
+  type="text"
+  name="relationship"
+  placeholder="Brother, Friend, Parent..."
+  value={form.relationship}
+  onChange={handleChange}
+  required
+  className="w-full border border-gray-200 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+/>
 
             </div>
 
@@ -408,11 +408,11 @@ function Contacts() {
                 type="button"
                 onClick={() => {
                   setEditId(null);
-                  setForm({
-                    name: "",
-                    relation: "",
-                    phone: "",
-                  });
+                 setForm({
+  name: "",
+  relationship: "",
+  phone: "",
+});
                 }}
                 className="border border-gray-300 hover:bg-gray-100 px-10 py-4 rounded-2xl font-semibold transition"
               >
@@ -467,7 +467,7 @@ function Contacts() {
 
                     <p className="text-blue-100">
 
-                      {contact.relation}
+                     {contact.relationship}
 
                     </p>
 

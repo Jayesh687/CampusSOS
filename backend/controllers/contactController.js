@@ -3,20 +3,20 @@ const Contact = require("../models/Contact");
 // Add Contact
 const addContact = async (req, res) => {
   try {
-    const { name, relation, phone } = req.body;
+    const { name, relationship, phone } = req.body;
 
-    if (!name || !relation || !phone) {
-      return res.status(400).json({
-        message: "All fields are required",
-      });
-    }
+if (!name || !relationship || !phone) {
+  return res.status(400).json({
+    message: "All fields are required",
+  });
+}
 
-    const contact = await Contact.create({
-      user: req.user._id,
-      name,
-      relation,
-      phone,
-    });
+const contact = await Contact.create({
+  user: req.user._id,
+  name,
+  relationship,
+  phone,
+});
 
     res.status(201).json({
       message: "Contact added successfully",
