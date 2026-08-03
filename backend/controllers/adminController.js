@@ -4,8 +4,24 @@ const SOSHistory = require("../models/SOSHistory");
 
 const getAdminDashboard = async (req, res) => {
   try {
+    // Users
     const totalUsers = await User.countDocuments();
 
+    const totalAdmins = await User.countDocuments({
+      role: "admin",
+    });
+
+    const activeUsers = await User.countDocuments({
+      role: "user",
+      isBlocked: false,
+    });
+
+    const blockedUsers = await User.countDocuments({
+      role: "user",
+      isBlocked: true,
+    });
+
+    // SOS
     const activeSOS = await SOSHistory.countDocuments({
       status: "Active",
     });
@@ -14,14 +30,19 @@ const getAdminDashboard = async (req, res) => {
       status: "Resolved",
     });
 
+    // Contacts
     const totalContacts = await Contact.countDocuments();
 
     res.status(200).json({
       totalUsers,
+      totalAdmins,
+      activeUsers,
+      blockedUsers,
       activeSOS,
       resolvedSOS,
       totalContacts,
     });
+
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -109,6 +130,82 @@ const getAllUsers = async (req, res) => {
     });
   }
 };
+// ================= BLOCK / UNBLOCK USER =================
+
+const toggleUserStatus = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    // Don't allow blocking another admin
+    if (user.role === "admin") {
+      return res.status(400).json({
+        success: false,
+        message: "Admin account cannot be blocked.",
+      });
+    }
+
+    user.isBlocked = !user.isBlocked;
+
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: user.isBlocked
+        ? "User blocked successfully."
+        : "User unblocked successfully.",
+      user,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// ================= DELETE USER =================
+
+const deleteUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    // Don't allow deleting another admin
+    if (user.role === "admin") {
+      return res.status(400).json({
+        success: false,
+        message: "Admin account cannot be deleted.",
+      });
+    }
+
+    await User.findByIdAndDelete(req.params.id);
+
+    res.status(200).json({
+      success: true,
+      message: "User deleted successfully.",
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 
 module.exports = {
   getAdminDashboard,
@@ -116,4 +213,6 @@ module.exports = {
   resolveSOS,
   getSOSLocations,
   getAllUsers,
+  toggleUserStatus,
+  deleteUser,
 };

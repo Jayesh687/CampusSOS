@@ -13,7 +13,6 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 
-import MainLayout from "../layouts/MainLayout";
 import API from "../services/api";
 import SOSChart from "../components/SOSChart";
 import Loader from "../components/Loader";
@@ -149,7 +148,7 @@ if (!navigator.geolocation) {
   // ================= UI =================
 
   return (
-    <MainLayout>
+    <>
       {pageLoading ? (
         <div className="flex justify-center items-center min-h-[60vh]">
           <Loader />
@@ -1064,7 +1063,7 @@ if (!navigator.geolocation) {
       </footer>
         </>
       )}
-    </MainLayout>
+    </>
   );
 }
 

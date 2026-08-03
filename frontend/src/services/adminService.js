@@ -19,3 +19,13 @@ export const getSOSLocations = async () => {
   const response = await API.get("/admin/sos-locations");
   return response.data;
 };
+
+export const toggleUserStatus = async (id) => {
+  const res = await API.put(`/admin/toggle-user/${id}`);
+  return res.data;
+};
+
+export const deleteUser = async (id) => {
+  const res = await API.delete(`/admin/delete-user/${id}`);
+  return res.data;
+};

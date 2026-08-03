@@ -8,7 +8,6 @@ import {
   FaSave,
 } from "react-icons/fa";
 
-import MainLayout from "../layouts/MainLayout";
 import API from "../services/api";
 import Loader from "../components/Loader";
 
@@ -104,7 +103,7 @@ function Profile() {
 
     return (
 
-      <MainLayout>
+      <>
 
         <div className="flex flex-col justify-center items-center py-24">
 
@@ -118,7 +117,7 @@ function Profile() {
 
         </div>
 
-      </MainLayout>
+      </>
 
     );
 
@@ -128,7 +127,7 @@ function Profile() {
 
   return (
 
-    <MainLayout>
+    <>
             {/* ================= HERO SECTION ================= */}
 
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-500 text-white shadow-2xl p-8 mb-8">
@@ -329,7 +328,7 @@ function Profile() {
         </form>
 
       </div>
-          </MainLayout>
+          </>
 
   );
 

@@ -8,7 +8,6 @@ import {
   FaHistory,
 } from "react-icons/fa";
 
-import MainLayout from "../layouts/MainLayout";
 import {
   getSOSHistory,
   updateSOSStatus,
@@ -211,7 +210,7 @@ for (let i = 1; i <= pageCount; i++) {
 
   return (
 
-    <MainLayout>
+    <>
             {/* ================= HERO SECTION ================= */}
 
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-red-600 via-red-500 to-orange-500 text-white shadow-2xl p-8 mb-8">
@@ -572,7 +571,7 @@ for (let i = 1; i <= pageCount; i++) {
 
       )}
 
-    </MainLayout>
+    </>
 
   );
 

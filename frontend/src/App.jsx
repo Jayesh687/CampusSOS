@@ -11,7 +11,7 @@ import Profile from "./pages/profile";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
 import OfflineMap from "./pages/OfflineMap";
-import Layout from "./components/Layout";
+import MainLayout from "./layouts/MainLayout";
 import Admin from "./pages/Admin";
 import AdminRoute from "./components/AdminRoute";
 import UserManagement from "./pages/UserManagement";
@@ -26,13 +26,14 @@ function App() {
 
         <Route path="/register" element={<Register />} />
 
-       <Route
+ <Route
   element={
     <ProtectedRoute>
-      <Layout />
+      <MainLayout />
     </ProtectedRoute>
   }
 >
+
   <Route path="/dashboard" element={<Dashboard />} />
 
   <Route path="/contacts" element={<Contacts />} />

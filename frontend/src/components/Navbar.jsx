@@ -10,6 +10,8 @@ function Navbar() {
     "/contacts": "Emergency Contacts",
     "/history": "SOS History",
     "/profile": "Profile",
+    "/admin": "Admin Dashboard",
+    "/admin/users": "User Management",
   };
 
  const logout = () => {
@@ -39,7 +41,7 @@ sessionStorage.removeItem("user");
 
      <div className="flex items-center gap-4">
 
-  {user?.role === "admin" && (
+  {user?.role === "admin" && !location.pathname.startsWith("/admin") && (
     <button
       onClick={() => navigate("/admin")}
       className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold transition duration-300 shadow-md"

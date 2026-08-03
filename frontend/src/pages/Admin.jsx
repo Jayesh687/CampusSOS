@@ -11,6 +11,9 @@ import {
   FaBell,
   FaCheckCircle,
   FaAddressBook,
+  FaUserShield,
+  FaUserCheck,
+  FaUserSlash,
 } from "react-icons/fa";
 import SOSChart from "../components/SOSChart";
 import SOSMap from "../components/SOSMap";
@@ -31,12 +34,15 @@ function Admin() {
   const navigate = useNavigate();
   const [recentSOS, setRecentSOS] = useState([]);
 
-  const [stats, setStats] = useState({
-    totalUsers: 0,
-    activeSOS: 0,
-    resolvedSOS: 0,
-    totalContacts: 0,
-  });
+ const [stats, setStats] = useState({
+  totalUsers: 0,
+  totalAdmins: 0,
+  activeUsers: 0,
+  blockedUsers: 0,
+  activeSOS: 0,
+  resolvedSOS: 0,
+  totalContacts: 0,
+});
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
@@ -146,73 +152,115 @@ socket.on("newSOS", async () => {
   </button>
 </div>
 
-{/* Statistics Cards */}
+{/* Users Overview */}
+
+<h2 className="text-2xl font-bold mt-8 mb-5">
+  👥 Users Overview
+</h2>
+
 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
 
-  {/* Total Users */}
-  <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition duration-300 border-l-4 border-blue-600">
+  <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-blue-600">
     <div className="flex justify-between items-center">
       <div>
-        <h3 className="text-gray-500 text-sm">Total Users</h3>
-
-        <p className="text-4xl font-bold mt-3 text-blue-600">
+        <h3 className="text-gray-500">Total Users</h3>
+        <p className="text-4xl font-bold text-blue-600 mt-2">
           {stats.totalUsers}
         </p>
       </div>
-
       <FaUsers className="text-5xl text-blue-600" />
     </div>
   </div>
 
-  {/* Active SOS */}
-  <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition duration-300 border-l-4 border-red-600">
+  <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-purple-600">
     <div className="flex justify-between items-center">
       <div>
-        <h3 className="text-gray-500 text-sm">Active SOS</h3>
+        <h3 className="text-gray-500">Admins</h3>
+        <p className="text-4xl font-bold text-purple-600 mt-2">
+          {stats.totalAdmins}
+        </p>
+      </div>
+      <FaUserShield className="text-5xl text-purple-600" />
+    </div>
+  </div>
 
-        <p className="text-4xl font-bold mt-3 text-red-600">
+  <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-green-600">
+    <div className="flex justify-between items-center">
+      <div>
+        <h3 className="text-gray-500">Active Users</h3>
+        <p className="text-4xl font-bold text-green-600 mt-2">
+          {stats.activeUsers}
+        </p>
+      </div>
+      <FaUserCheck className="text-5xl text-green-600" />
+    </div>
+  </div>
+
+  <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-red-600">
+    <div className="flex justify-between items-center">
+      <div>
+        <h3 className="text-gray-500">Blocked Users</h3>
+        <p className="text-4xl font-bold text-red-600 mt-2">
+          {stats.blockedUsers}
+        </p>
+      </div>
+      <FaUserSlash className="text-5xl text-red-600" />
+    </div>
+  </div>
+
+</div>
+
+{/* Emergency Overview */}
+
+<h2 className="text-2xl font-bold mt-10 mb-5">
+  🚨 Emergency Overview
+</h2>
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+  <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-red-600">
+    <div className="flex justify-between items-center">
+      <div>
+        <h3 className="text-gray-500">Active SOS</h3>
+        <p className="text-4xl font-bold text-red-600 mt-2">
           {stats.activeSOS}
         </p>
       </div>
-
       <FaBell className="text-5xl text-red-600" />
     </div>
   </div>
 
-  {/* Resolved SOS */}
-  <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition duration-300 border-l-4 border-green-600">
+  <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-green-600">
     <div className="flex justify-between items-center">
       <div>
-        <h3 className="text-gray-500 text-sm">Resolved SOS</h3>
-
-        <p className="text-4xl font-bold mt-3 text-green-600">
+        <h3 className="text-gray-500">Resolved SOS</h3>
+        <p className="text-4xl font-bold text-green-600 mt-2">
           {stats.resolvedSOS}
         </p>
       </div>
-
       <FaCheckCircle className="text-5xl text-green-600" />
     </div>
   </div>
 
-  {/* Total Contacts */}
-  <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition duration-300 border-l-4 border-purple-600">
+  <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-indigo-600">
     <div className="flex justify-between items-center">
       <div>
-        <h3 className="text-gray-500 text-sm">Total Contacts</h3>
-
-        <p className="text-4xl font-bold mt-3 text-purple-600">
+        <h3 className="text-gray-500">Total Contacts</h3>
+        <p className="text-4xl font-bold text-indigo-600 mt-2">
           {stats.totalContacts}
         </p>
       </div>
-
-      <FaAddressBook className="text-5xl text-purple-600" />
+      <FaAddressBook className="text-5xl text-indigo-600" />
     </div>
   </div>
 
 </div>
 
 {/* Charts */}
-<SOSChart stats={stats} />
+<SOSChart
+  active={stats.activeSOS}
+  resolved={stats.resolvedSOS}
+/>
 
 {/* Live Campus Map */}
 <SOSMap />

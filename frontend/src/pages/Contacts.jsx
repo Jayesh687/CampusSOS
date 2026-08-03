@@ -9,7 +9,6 @@ import {
   FaTrash,
 } from "react-icons/fa";
 
-import MainLayout from "../layouts/MainLayout";
 import API from "../services/api";
 import Loader from "../components/Loader";
 
@@ -183,7 +182,7 @@ function Contacts() {
 
   return (
 
-    <MainLayout>
+    <>
             {/* ================= HERO SECTION ================= */}
 
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-500 text-white shadow-2xl p-8 mb-8">
@@ -621,7 +620,7 @@ function Contacts() {
           )}
 
         </div>
-            </MainLayout>
+            </>
 
   );
 
